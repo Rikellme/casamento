@@ -1,0 +1,13 @@
+{
+  "name": "site-casamento-2027",
+  "version": "1.0.0",
+  "description": "Site Oficial do Casamento - 24/10/2027",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["casamento", "wedding", "marrom", "2027"],
+  "author": "Antigravity",
+  "license": "ISC"
+}

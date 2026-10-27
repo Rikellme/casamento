@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso Casamento | 24.10.2027</title>
+  <meta name="description" content="Site oficial do nosso casamento em 24 de Outubro de 2027. Confirme sua presença, confira a lista de presentes e celebre este momento conosco!">
+  <meta name="theme-color" content="#2C1A14">
+
+  <!-- Open Graph / Meta redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nosso Casamento | 24.10.2027">
+  <meta property="og:description" content="Convidamos você para celebrar o nosso amor. 24 de Outubro de 2027.">
+  <meta property="og:image" content="img/image1.jpeg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS Customizado -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Overlay do Convite em Formato de Envelope -->
+  <div class="envelope-overlay" id="envelope-overlay">
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope">
+        <!-- Lapela Superior do Envelope -->
+        <div class="envelope-top-flap"></div>
+        
+        <!-- Cartão de Convite Interno (que sobe ao abrir) -->
+        <div class="envelope-card">
+          <div class="card-inner">
+            <div class="card-monogram">
+              <img src="img/logo.jpeg" alt="Logo Casamento">
+            </div>
+            <span class="card-subtitle">Convite de Casamento</span>
+            <h2 class="card-names">Nosso Casamento</h2>
+            <p class="card-date">24 DE OUTUBRO DE 2027</p>
+            <div class="card-line"></div>
+            <p class="card-text">Com a bênção de Deus e de nossos pais, convidamos você para celebrar o nosso amor.</p>
+            <button class="card-enter-btn" id="btn-card-enter">
+              <i class="fa-solid fa-sparkles"></i> Entrar no Site <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bolso do Envelope -->
+        <div class="envelope-pocket"></div>
+        
+        <!-- Lapelas Laterais e Inferior -->
+        <div class="envelope-left-flap"></div>
+        <div class="envelope-right-flap"></div>
+
+        <!-- Selo de Cera Dourado / Botão de Abrir -->
+        <button class="wax-seal" id="wax-seal" aria-label="Abrir Convite">
+          <img src="img/logo.jpeg" alt="Selo de Cera Dourado" class="seal-img">
+          <span class="seal-text"><i class="fa-solid fa-hand-pointer"></i> Clique para Abrir</span>
+        </button>
+      </div>
+
+      <div class="envelope-hint">
+        <p><i class="fa-solid fa-sparkles"></i> Toque no selo para abrir o seu convite de casamento <i class="fa-solid fa-sparkles"></i></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas de Animação de Pétalas / Partículas Douradas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <a href="#hero" class="brand-logo">
+        <img src="img/logo.jpeg" alt="Logo do Casamento" class="logo-img">
+        <span class="brand-text">24.10.2027</span>
+      </a>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="#historia" class="nav-link"><i class="fa-solid fa-heart"></i> Nossa História</a>
+        <a href="#evento" class="nav-link"><i class="fa-solid fa-calendar-day"></i> O Casamento</a>
+        <a href="#galeria" class="nav-link"><i class="fa-solid fa-images"></i> Galeria</a>
+        <a href="#presentes" class="nav-link"><i class="fa-solid fa-gift"></i> Presentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in">
+        <i class="fa-solid fa-gem"></i> Guarde esta Data <i class="fa-solid fa-gem"></i>
+      </div>
+
+      <div class="logo-frame animate-scale-up">
+        <img src="img/logo.jpeg" alt="Monograma do Casal" class="hero-logo-img">
+      </div>
+
+      <h1 class="hero-names animate-fade-up">
+        <span class="groom-bride">Nosso Casamento</span>
+      </h1>
+
+      <p class="hero-date animate-fade-up">24 DE OUTUBRO DE 2027</p>
+      
+      <p class="hero-subtitle animate-fade-up">
+        "O amor não consiste em olhar um para o outro, mas em olhar juntos na mesma direção."
+      </p>
+
+      <!-- Contador Regressivo -->
+      <div class="countdown-container animate-fade-up">
+        <div class="countdown-card">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label">Dias</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-card">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-card">
+          <span class="countdown-number" id="cd-minutes">00</span>
+          <span class="countdown-label">Minutos</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-card">
+          <span class="countdown-number" id="cd-seconds">00</span>
+          <span class="countdown-label">Segundos</span>
+        </div>
+      </div>
+
+      <div class="hero-actions animate-fade-up">
+        <a href="#evento" class="btn btn-primary"><i class="fa-solid fa-calendar-day"></i> O Casamento</a>
+        <a href="#presentes" class="btn btn-outline"><i class="fa-solid fa-gift"></i> Lista de Presentes</a>
+      </div>
+    </div>
+
+    <a href="#historia" class="scroll-down-indicator" aria-label="Rolar para baixo">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- Nossa História -->
+  <section class="section section-historia" id="historia">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Capítulos do Nosso Amor</span>
+        <h2 class="section-title">Nossa História</h2>
+        <div class="section-divider">
+          <span></span><i class="fa-solid fa-heart"></i><span></span>
+        </div>
+        <p class="section-description">
+          Cada momento vivido até aqui foi um passo abençoado na construção do nosso felizes para sempre.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-sparkles"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-img-wrapper">
+              <img src="img/image10.JPEG" alt="O Primeiro Olhar">
+              <span class="timeline-date">2023</span>
+            </div>
+            <div class="timeline-body">
+              <h3>O Primeiro Olhar</h3>
+              <p>O destino cruzou nossos caminhos de forma despretensiosa. Um olhar, um sorriso sincero e a certeza imediata de que algo muito especial estava prestes a começar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-heart"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-img-wrapper">
+              <img src="img/image3.JPG" alt="Primeiras Viagens e Sonhos">
+              <span class="timeline-date">2025</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Construindo Nossas Memórias</h3>
+              <p>Viagens inesquecíveis, risadas compartilhadas e a descoberta diária de que a vida é incomparavelmente mais bonita quando estamos juntos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-ring"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-img-wrapper">
+              <img src="img/image9.jpeg" alt="O Pedido de Casamento">
+              <span class="timeline-date">2026</span>
+            </div>
+            <div class="timeline-body">
+              <h3>O Pedido de Casamento</h3>
+              <p>Sob o brilho das estrelas e com o coração acelerado, veio a pergunta mais esperada de nossas vidas... E a resposta veio com um "SIM!" emocionado!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-church"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-img-wrapper">
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f6f0; color: #a68b5c; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; border: 1px dashed #d4af37;">
+                Em Construção
+              </div>
+              <span class="timeline-date">24.10.2027</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Rumo ao Altar</h3>
+              <p>Chegou a hora de selarmos a nossa união diante de Deus e ao lado das pessoas mais amadas do mundo: VOCÊS!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O Casamento / Cerimônia e Festa -->
+  <section class="section section-evento" id="evento">
+    <div class="venue-bg-parallax" style="background-image: url('img/local-casamento.jpeg');"></div>
+    <div class="venue-bg-overlay"></div>
+
+    <div class="container relative-z">
+      <div class="section-header section-header-light">
+        <span class="section-tag"><i class="fa-solid fa-sparkles"></i> O Nosso Cenário de Amor</span>
+        <h2 class="section-title">Cerimônia & Recepção</h2>
+        <div class="section-divider">
+          <span></span><i class="fa-solid fa-location-dot"></i><span></span>
+        </div>
+        <p class="section-description">
+          Escolhemos um lugar mágico envolvido pela natureza e iluminação calorosa para testemunhar o nosso "Sim".
+        </p>
+      </div>
+
+      <!-- Destaque do Local com a Foto Oficial local-casamento.jpeg -->
+      <div class="venue-showcase-card reveal-on-scroll">
+        <div class="venue-showcase-img">
+          <img src="img/local-casamento.jpeg" alt="Local do Casamento">
+          <span class="venue-badge"><i class="fa-solid fa-heart"></i> O Local dos Sonhos</span>
+        </div>
+        <div class="venue-showcase-content">
+          <h3>Espaço Recanto Miami Eventos</h3>
+          <p>Um refúgio inesquecível com jardins floridos, luzes aconchegantes e uma atmosfera de pura sofisticação para celebrar o nosso amor com você.</p>
+          <div class="venue-showcase-features">
+            <span><i class="fa-solid fa-tree"></i> Espaço Encantador</span>
+            <span><i class="fa-solid fa-sun"></i> Cerimônia ao Pôr do Sol</span>
+            <span><i class="fa-solid fa-utensils"></i> Recepção Completa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-single-container reveal-on-scroll">
+        <div class="event-card event-card-single event-card-glass">
+          <div class="event-card-header">
+            <div class="event-icon"><i class="fa-solid fa-church"></i></div>
+            <h3>Cerimônia & Recepção</h3>
+            <p class="event-card-subtitle">Uma celebração inesquecível do nosso amor</p>
+          </div>
+          <div class="event-card-body">
+            <div class="event-single-grid">
+              <div class="event-info-item">
+                <i class="fa-regular fa-calendar-days"></i>
+                <div>
+                  <strong>Data</strong>
+                  <p>Domingo, 24 de Outubro de 2027</p>
+                </div>
+              </div>
+              <div class="event-info-item">
+                <i class="fa-regular fa-clock"></i>
+                <div>
+                  <strong>Horário</strong>
+                  <p>11:00h (Pontualmente)</p>
+                </div>
+              </div>
+              <div class="event-info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>Local</strong>
+                  <p>Espaço Recanto Miami Eventos</p>
+                  <small>Av. Acapulco, 186 - Água Azul, Guarulhos - SP</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="event-card-footer">
+            <button class="btn btn-primary btn-map-single" onclick="openMapModal('Cerimônia & Recepção', 'Av. Acapulco, 186 - Água Azul, Guarulhos - SP')">
+              <i class="fa-solid fa-map-location-dot"></i> Ver no Mapa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria de Fotos -->
+  <section class="section section-galeria" id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nossos Registros</span>
+        <h2 class="section-title">Galeria de Fotos</h2>
+        <div class="section-divider">
+          <span></span><i class="fa-solid fa-camera-retro"></i><span></span>
+        </div>
+        <p class="section-description">
+          Alguns dos momentos mais doces da nossa caminhada. Clique em qualquer foto para ampliar.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(0)">
+          <img src="img/image1.jpeg" alt="Foto do Casal 1" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Momentos Inesquecíveis</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(1)">
+          <img src="img/image2.jpeg" alt="Foto do Casal 2" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Cúmplices & Apaixonados</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(2)">
+          <img src="img/image11.jpeg" alt="Foto do Casal 3" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>O Sim Mais Bonito</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(3)">
+          <img src="img/image12.jpeg" alt="Foto do Casal 4" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Amor Sem Medidas</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(4)">
+          <img src="img/image5.jpeg" alt="Foto do Casal 5" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Sorrisos Compartilhados</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(5)">
+          <img src="img/image6.jpeg" alt="Foto do Casal 6" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Parceria Eterna</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(6)">
+          <img src="img/image7.jpeg" alt="Foto do Casal 7" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>Pra Sempre Juntos</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-on-scroll" onclick="openLightbox(7)">
+          <img src="img/image8.jpeg" alt="Foto do Casal 8" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>O Sonho Começou</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lista de Presentes (Com Pix Integrado) -->
+  <section class="section section-presentes" id="presentes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Carinho & Mimos</span>
+        <h2 class="section-title">Lista de Presentes Simbólicos</h2>
+        <div class="section-divider">
+          <span></span><i class="fa-solid fa-gift"></i><span></span>
+        </div>
+        <p class="section-description">
+          A sua presença é o maior presente que podemos receber! Se desejar nos abençoar com um mimo, preparamos opções de cotas carinhosas para a nossa lua de mel e montagem do lar.
+        </p>
+      </div>
+
+      <!-- Filtros -->
+      <div class="gifts-filter">
+        <button class="filter-btn active" data-filter="all">Todos os Presentes</button>
+        <button class="filter-btn" data-filter="luademel">Lua de Mel</button>
+        <button class="filter-btn" data-filter="lar">Novo Lar</button>
+        <button class="filter-btn" data-filter="experiencias">Experiências</button>
+      </div>
+
+      <div class="gifts-grid" id="gifts-grid">
+        <!-- Mimos Dinâmicos via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo">
+        <img src="img/logo.jpeg" alt="Logo Casamento" class="footer-logo-img">
+        <h3>24.10.2027</h3>
+      </div>
+      <p class="footer-quote">
+        "O amor tudo sofre, tudo crê, tudo espera, tudo suporta. O amor nunca falha." 
+        <br><small>1 Coríntios 13:7-8</small>
+      </p>
+
+      <div class="footer-links">
+        <a href="#hero">Início</a> •
+        <a href="#historia">História</a> •
+        <a href="#evento">O Casamento</a> •
+        <a href="#galeria">Galeria</a> •
+        <a href="#presentes">Presentes</a>
+      </div>
+
+      <div class="footer-hashtag">
+        <span>#Casamento2027</span>
+      </div>
+
+      <div class="footer-credits">
+        <p>Feito com amor & carinho para o nosso grande dia ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Audio / Ambient Sound Control Button -->
+  <div class="audio-control-widget" id="audio-widget">
+    <button class="audio-toggle-btn" id="audio-toggle-btn" title="Ativar Músicas Românticas de Fundo">
+      <i class="fa-solid fa-music"></i>
+      <span class="audio-pulse"></span>
+    </button>
+    <div class="audio-tooltip" id="audio-tooltip">Música Romântica 🎵</div>
+  </div>
+
+  <!-- Modal de Presente / Pix -->
+  <div class="modal-backdrop" id="gift-modal" style="display: none;">
+    <div class="modal-box animate-scale-up">
+      <button class="modal-close" onclick="closeGiftModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="gift-modal-header">
+        <div class="gift-modal-icon"><i class="fa-solid fa-gift"></i></div>
+        <h3 id="modal-gift-title">Nome do Mimo</h3>
+        <span class="modal-gift-price" id="modal-gift-price">R$ 0,00</span>
+      </div>
+
+      <div class="gift-modal-body">
+        <p class="gift-modal-desc" id="modal-gift-desc">Descrição do presente escolhido...</p>
+
+        <div class="pix-card-discrete">
+          <div class="pix-header-discrete">
+            <span class="pix-badge-icon"><i class="fa-brands fa-pix"></i></span>
+            <div class="pix-header-text">
+              <span class="pix-title-discrete">Transferência Pix</span>
+              <span class="pix-subtitle-discrete">Escaneie o QR Code oficial ou copie a chave de telefone</span>
+            </div>
+          </div>
+
+          <!-- Elemento oculto com a chave limpa para cópia (Formato E.164) -->
+          <input type="hidden" id="pix-key-input" value="+5511976491656">
+
+          <!-- QR Code Elegante Centrado (Payload Oficial EMV BR Code do Banco Central) -->
+          <div class="pix-qr-wrapper">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=00020126360014br.gov.bcb.pix0114%2B55119764916565204000053039865802BR5906NOIVOS6006BRASIL62070503***6304C98A&color=2C1A14&bgcolor=FAF7F2" alt="QR Code Pix Oficial" class="pix-qr-img">
+            <span class="pix-qr-hint"><i class="fa-solid fa-camera"></i> Aponte a câmera do seu aplicativo de banco</span>
+          </div>
+
+          <!-- Card da Chave Pix Elegante -->
+          <div class="pix-key-box" onclick="copyPixKey()" title="Clique para copiar a chave Pix">
+            <div class="pix-key-info">
+              <span class="pix-key-type">Chave Pix (Telefone)</span>
+              <span class="pix-key-text">+55 (11) 97649-1656</span>
+            </div>
+            <button type="button" class="btn-copy-gold" id="btn-copy-pix" onclick="event.stopPropagation(); copyPixKey();">
+              <i class="fa-regular fa-copy"></i> Copiar
+            </button>
+          </div>
+
+          <!-- Informações de Recebimento Discretas -->
+          <div class="pix-meta-row">
+            <span class="pix-meta-item"><i class="fa-solid fa-user-check"></i> <strong>Favorecido:</strong> Noivos</span>
+            <span class="pix-meta-item"><i class="fa-solid fa-phone"></i> <strong>Chave:</strong> +5511976491656</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Mapa / Localização -->
+  <div class="modal-backdrop" id="map-modal" style="display: none;">
+    <div class="modal-box animate-scale-up">
+      <button class="modal-close" onclick="closeMapModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 id="map-modal-title">Localização</h3>
+      </div>
+      <div class="modal-body">
+        <p id="map-modal-address" class="mb-3"></p>
+        <div class="map-placeholder">
+          <i class="fa-solid fa-map-location-dot map-icon-big"></i>
+          <p>Clique no botão abaixo para abrir no seu aplicativo de mapas favorito (Google Maps ou Waze).</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="google-maps-link" href="#" target="_blank" class="btn btn-primary">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir no Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal para Galeria -->
+  <div class="lightbox-backdrop" id="lightbox-modal" style="display: none;">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-prev" onclick="changeLightboxImg(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Imagem ampliada">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <button class="lightbox-next" onclick="changeLightboxImg(1)"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JS Customizado -->
+  <script src="js/script.js"></script>
+</body>
+</html>
