@@ -323,73 +323,6 @@ function initScrollReveals() {
 /* --------------------------------------------------------------------------
    5. LISTA DE PRESENTES & MODAL PIX
    -------------------------------------------------------------------------- */
-// const giftsData = [
-  
-//   {
-//     id: 1,
-//     title: 'Cota Livre - Carinho a Escolher',
-//     category: 'experiencias',
-//     price: null,
-//     icon: 'fa-heart',
-//     desc: 'Contribua com o valor que sentir no coração para o nosso novo lar.'
-//   },
-//   {
-//     id: 2,
-//     title: 'Jantar Romântico na Lua de Mel',
-//     category: 'luademel',
-//     price: 400.0,
-//     icon: 'fa-utensils',
-//     desc: 'Um jantar inesquecível à beira-mar com brisa suave e um bom vinho.'
-//   },
-//   {
-//     id: 3,
-//     title: 'Passeio de Lancha ao Pôr do Sol',
-//     category: 'luademel',
-//     price: 250.0,
-//     icon: 'fa-ship',
-//     desc: 'Uma experiência mágica navegando pelas águas paradisíacas.'
-//   },
-//   {
-//     id: 4,
-//     title: 'Café da Manhã Especial na Cama',
-//     category: 'experiencias',
-//     price: 450.0,
-//     icon: 'fa-mug-hot',
-//     desc: 'Carinho para começar o primeiro dia de casados da melhor forma!'
-//   },
-//   {
-//     id: 5,
-//     title: 'Cota Ouro - Viagem dos Sonhos',
-//     category: 'luademel',
-//     price: 500.0,
-//     icon: 'fa-plane-departure',
-//     desc: 'Ajude os noivos a voar mais longe na viagem de lua de mel.'
-//   },
-//   {
-//     id: 6,
-//     title: 'Jogo de Panelas de Alto Padrão',
-//     category: 'lar',
-//     price: 320.0,
-//     icon: 'fa-kitchen-set',
-//     desc: 'Para preparar refeições deliciosas na nova cozinha da família.'
-//   },
-//   {
-//     id: 7,
-//     title: 'Adega & Vinhos para Comemorações',
-//     category: 'lar',
-//     price: 200.0,
-//     icon: 'fa-wine-glass',
-//     desc: 'Para brindarmos a cada novo ano e conquista dessa história.'
-//   },
-//   {
-//     id: 8,
-//     title: 'Dia de Spa para o Casal',
-//     category: 'experiencias',
-//     price: 300.0,
-//     icon: 'fa-spa',
-//     desc: 'Um momento de puro relaxamento pós-casamento.'
-//   }
-// ];
 
 const giftsData = [
   {
@@ -400,32 +333,24 @@ const giftsData = [
     icon: 'fa-heart',
     desc: 'Contribua com o valor que sentir no coração para o nosso novo lar.'
   },
+  // {
+  //   id: 2,
+  //   title: 'Adega & Vinhos para Comemorações',
+  //   category: 'lar',
+  //   price: 200.0,
+  //   icon: 'fa-wine-glass',
+  //   desc: 'Para brindarmos a cada novo ano e conquista dessa história.'
+  // },
   {
     id: 2,
-    title: 'Adega & Vinhos para Comemorações',
-    category: 'lar',
-    price: 200.0,
-    icon: 'fa-wine-glass',
-    desc: 'Para brindarmos a cada novo ano e conquista dessa história.'
+    title: 'Café da Manhã Especial na Cama',
+    category: 'experiencias',
+    price: 250.0,
+    icon: 'fa-mug-hot',
+    desc: 'Carinho para começar o primeiro dia de casados da melhor forma!'
   },
   {
     id: 3,
-    title: 'Passeio de Lancha ao Pôr do Sol',
-    category: 'luademel',
-    price: 250.0,
-    icon: 'fa-ship',
-    desc: 'Uma experiência mágica navegando pelas águas paradisíacas.'
-  },
-  {
-    id: 4,
-    title: 'Dia de Spa para o Casal',
-    category: 'experiencias',
-    price: 300.0,
-    icon: 'fa-spa',
-    desc: 'Um momento de puro relaxamento pós-casamento.'
-  },
-  {
-    id: 5,
     title: 'Jogo de Panelas de Alto Padrão',
     category: 'lar',
     price: 320.0,
@@ -433,7 +358,7 @@ const giftsData = [
     desc: 'Para preparar refeições deliciosas na nova cozinha da família.'
   },
   {
-    id: 6,
+    id: 4,
     title: 'Jantar Romântico na Lua de Mel',
     category: 'luademel',
     price: 400.0,
@@ -441,18 +366,26 @@ const giftsData = [
     desc: 'Um jantar inesquecível à beira-mar com brisa suave e um bom vinho.'
   },
   {
-    id: 7,
-    title: 'Café da Manhã Especial na Cama',
-    category: 'experiencias',
+    id: 5,
+    title: 'Passeio de Lancha ao Pôr do Sol',
+    category: 'luademel',
     price: 450.0,
-    icon: 'fa-mug-hot',
-    desc: 'Carinho para começar o primeiro dia de casados da melhor forma!'
+    icon: 'fa-ship',
+    desc: 'Uma experiência mágica navegando pelas águas paradisíacas.'
   },
   {
-    id: 8,
+    id: 6,
+    title: 'Dia de Spa para o Casal',
+    category: 'experiencias',
+    price: 500.0,
+    icon: 'fa-spa',
+    desc: 'Um momento de puro relaxamento pós-casamento.'
+  },
+  {
+    id: 7,
     title: 'Cota Ouro - Viagem dos Sonhos',
     category: 'luademel',
-    price: 500.0,
+    price: 1000.0,
     icon: 'fa-plane-departure',
     desc: 'Ajude os noivos a voar mais longe na viagem de lua de mel.'
   },
@@ -660,20 +593,23 @@ function closeMapModal() {
 /* --------------------------------------------------------------------------
    7. LIGHTBOX DA GALERIA DE FOTOS
    -------------------------------------------------------------------------- */
-const galleryImages = [
-  { src: 'img/image1.jpeg', title: 'O Primeiro Olhar' },
-  { src: 'img/image2.jpeg', title: 'Momentos Especiais' },
-  { src: 'img/image11.jpeg', title: 'O Sim Mais Bonito' },
-  { src: 'img/image12.jpeg', title: 'Amor & Cumplicidade' },
-  { src: 'img/image5.jpeg', title: 'Sorrisos Compartilhados' },
-  { src: 'img/image6.jpeg', title: 'Passeio Inesquecível' },
-  { src: 'img/image7.jpeg', title: 'Pra Sempre Juntos' },
-  { src: 'img/image8.jpeg', title: 'Contando os Dias' }
-];
+function getGalleryImages() {
+  return Array.from(document.querySelectorAll('.gallery-grid .gallery-item')).map((item) => {
+    const img = item.querySelector('img');
+    const caption = item.querySelector('.gallery-overlay span');
+    return {
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? img.getAttribute('alt') : '',
+      title: caption ? caption.textContent.trim() : ''
+    };
+  });
+}
 
 let currentLightboxIndex = 0;
 
 function openLightbox(index) {
+  const images = getGalleryImages();
+  if (!images.length || index < 0 || index >= images.length) return;
   currentLightboxIndex = index;
   updateLightbox();
   document.getElementById('lightbox-modal').style.display = 'flex';
@@ -684,13 +620,20 @@ function closeLightbox() {
 }
 
 function changeLightboxImg(direction) {
-  currentLightboxIndex = (currentLightboxIndex + direction + galleryImages.length) % galleryImages.length;
+  const images = getGalleryImages();
+  if (!images.length) return;
+  currentLightboxIndex = (currentLightboxIndex + direction + images.length) % images.length;
   updateLightbox();
 }
 
 function updateLightbox() {
-  const item = galleryImages[currentLightboxIndex];
-  document.getElementById('lightbox-img').src = item.src;
+  const images = getGalleryImages();
+  const item = images[currentLightboxIndex];
+  if (!item) return;
+
+  const lightboxImg = document.getElementById('lightbox-img');
+  lightboxImg.src = item.src;
+  lightboxImg.alt = item.alt || item.title;
   document.getElementById('lightbox-caption').textContent = item.title;
 }
 
