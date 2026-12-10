@@ -347,7 +347,9 @@ const giftsData = [
     category: 'lar',
     price: 200.0,
     icon: 'fa-bed',
-    desc: 'Para deixar o nosso cantinho ainda mais confortável e aconchegante.'
+    desc: 'Para deixar o nosso cantinho ainda mais confortável e aconchegante.',
+    pixMsg: 'Feliz por viver esse dia! Aceitem esse mimo pro novo lar',
+    pixTxId: 'JOGOCAMAENXOVAL'
   },
   {
     id: 2,
@@ -355,7 +357,9 @@ const giftsData = [
     category: 'experiencias',
     price: 250.0,
     icon: 'fa-mug-hot',
-    desc: 'Carinho para começar o primeiro dia de casados da melhor forma!'
+    desc: 'Carinho para começar o primeiro dia de casados da melhor forma!',
+    pixMsg: 'Feliz em dividir esse momento! Um carinho pro primeiro dia',
+    pixTxId: 'CAFEDAMANHA'
   },
   {
     id: 3,
@@ -363,7 +367,9 @@ const giftsData = [
     category: 'lar',
     price: 320.0,
     icon: 'fa-kitchen-set',
-    desc: 'Para preparar refeições deliciosas na nova cozinha da família.'
+    desc: 'Para preparar refeições deliciosas na nova cozinha da família.',
+    pixMsg: 'Alegria celebrar esse amor! Um presente pra nova cozinha',
+    pixTxId: 'JOGODEPANELAS'
   },
   {
     id: 4,
@@ -371,7 +377,9 @@ const giftsData = [
     category: 'luademel',
     price: 400.0,
     icon: 'fa-utensils',
-    desc: 'Um jantar inesquecível à beira-mar com brisa suave e um bom vinho.'
+    desc: 'Um jantar inesquecível à beira-mar com brisa suave e um bom vinho.',
+    pixMsg: 'Feliz por celebrar esse dia! Aceitem esse jantar com amor',
+    pixTxId: 'JANTARROMANTICO'
   },
   {
     id: 5,
@@ -379,7 +387,9 @@ const giftsData = [
     category: 'luademel',
     price: 450.0,
     icon: 'fa-ship',
-    desc: 'Uma experiência mágica navegando pelas águas paradisíacas.'
+    desc: 'Uma experiência mágica navegando pelas águas paradisíacas.',
+    pixMsg: 'Feliz em viver esse momento! Aceitem esse passeio com amor',
+    pixTxId: 'PASSEIODELANCHA'
   },
   {
     id: 6,
@@ -387,7 +397,9 @@ const giftsData = [
     category: 'experiencias',
     price: 500.0,
     icon: 'fa-spa',
-    desc: 'Um momento de puro relaxamento pós-casamento.'
+    desc: 'Um momento de puro relaxamento pós-casamento.',
+    pixMsg: 'Que alegria celebrar esse amor! Aceitem esse dia de paz',
+    pixTxId: 'DIADESPA'
   },
   {
     id: 9,
@@ -395,7 +407,9 @@ const giftsData = [
     category: 'lar',
     price: 650.0,
     icon: 'fa-couch',
-    desc: 'Para receber amigos e família com muito carinho no nosso novo lar.'
+    desc: 'Para receber amigos e família com muito carinho no nosso novo lar.',
+    pixMsg: 'Feliz em fazer parte disso! Um mimo de amor pra sala nova',
+    pixTxId: 'DECORACAOSALA'
   },
   {
     id: 7,
@@ -403,7 +417,9 @@ const giftsData = [
     category: 'luademel',
     price: 1000.0,
     icon: 'fa-plane-departure',
-    desc: 'Ajude os noivos a voar mais longe na viagem de lua de mel.'
+    desc: 'Ajude os noivos a voar mais longe na viagem de lua de mel.',
+    pixMsg: 'Alegria dividir esse dia! Aceitem esse carinho pra viagem',
+    pixTxId: 'COTAOUROVIAGEM'
   },
 ];
 
@@ -476,14 +492,30 @@ function crc16CCITT(str) {
   return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
 }
 
-function generatePixPayload(chave, valor = null, nome = 'NOIVOS', cidade = 'BRASIL', txtId = '***') {
+function generatePixPayload(chave, valor = null, nome = 'NOIVOS', cidade = 'BRASIL', txtId = '***', descricao = '') {
   const chavePix = chave.trim();
   const nomeMerchant = nome.substring(0, 25).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const cidadeMerchant = cidade.substring(0, 15).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 
   const gui = "0014br.gov.bcb.pix";
   const keyField = `01${String(chavePix.length).padStart(2, '0')}${chavePix}`;
-  const merchantAccountInfo = gui + keyField;
+
+  // Subcampo 02 (descrição/mensagem fixa) respeitando o limite total de 99 chars da tag 26
+  let descField = "";
+  if (descricao) {
+    const maxDescLen = Math.max(0, 99 - (gui.length + keyField.length + 4));
+    const descClean = descricao
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\x20-\x7E]/g, "")
+      .trim()
+      .substring(0, maxDescLen);
+    if (descClean) {
+      descField = `02${String(descClean.length).padStart(2, '0')}${descClean}`;
+    }
+  }
+
+  const merchantAccountInfo = gui + keyField + descField;
   
   const id26 = `26${String(merchantAccountInfo.length).padStart(2, '0')}${merchantAccountInfo}`;
   const id52 = "52040000";
@@ -498,8 +530,15 @@ function generatePixPayload(chave, valor = null, nome = 'NOIVOS', cidade = 'BRAS
   const id58 = "5802BR";
   const id59 = `59${String(nomeMerchant.length).padStart(2, '0')}${nomeMerchant}`;
   const id60 = `60${String(cidadeMerchant.length).padStart(2, '0')}${cidadeMerchant}`;
-  
-  const additionalData = `05${String(txtId.length).padStart(2, '0')}${txtId}`;
+
+  const cleanTxtId = txtId === '***'
+    ? '***'
+    : (txtId
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .substring(0, 25) || '***');
+  const additionalData = `05${String(cleanTxtId.length).padStart(2, '0')}${cleanTxtId}`;
   const id62 = `62${String(additionalData.length).padStart(2, '0')}${additionalData}`;
 
   const payloadSemCRC = `000201${id26}${id52}${id53}${id54}${id58}${id59}${id60}${id62}6304`;
@@ -521,9 +560,16 @@ function openGiftModal(giftId) {
   document.getElementById('modal-gift-price').textContent = priceFormatted;
   document.getElementById('modal-gift-desc').textContent = selectedGift.desc;
 
-  // Gerar o Payload BR Code Oficial Pix (Sem valor se for Cota Livre, ou com valor fixo se for pré-preenchido)
+  // Gerar o Payload BR Code Oficial Pix (Sem valor se for Cota Livre, ou com valor, mensagem e txid nos presentes fixos)
   const phoneKey = '+5511977292574';
-  const pixPayload = generatePixPayload(phoneKey, isFlexible ? null : selectedGift.price);
+  const pixPayload = generatePixPayload(
+    phoneKey,
+    isFlexible ? null : selectedGift.price,
+    'NOIVOS',
+    'BRASIL',
+    isFlexible ? '***' : (selectedGift.pixTxId || '***'),
+    isFlexible ? '' : (selectedGift.pixMsg || '')
+  );
 
   // Atualiza a imagem do QR Code com o Payload correspondente
   const qrImg = document.querySelector('.pix-qr-img');
