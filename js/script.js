@@ -342,6 +342,14 @@ const giftsData = [
   //   desc: 'Para brindarmos a cada novo ano e conquista dessa história.'
   // },
   {
+    id: 8,
+    title: 'Jogo de Cama & Enxoval',
+    category: 'lar',
+    price: 200.0,
+    icon: 'fa-bed',
+    desc: 'Para deixar o nosso cantinho ainda mais confortável e aconchegante.'
+  },
+  {
     id: 2,
     title: 'Café da Manhã Especial na Cama',
     category: 'experiencias',
@@ -351,7 +359,7 @@ const giftsData = [
   },
   {
     id: 3,
-    title: 'Jogo de Panelas de Alto Padrão',
+    title: 'Jogo de Panelas',
     category: 'lar',
     price: 320.0,
     icon: 'fa-kitchen-set',
@@ -380,6 +388,14 @@ const giftsData = [
     price: 500.0,
     icon: 'fa-spa',
     desc: 'Um momento de puro relaxamento pós-casamento.'
+  },
+  {
+    id: 9,
+    title: 'Decoração & Conforto para a Sala',
+    category: 'lar',
+    price: 650.0,
+    icon: 'fa-couch',
+    desc: 'Para receber amigos e família com muito carinho no nosso novo lar.'
   },
   {
     id: 7,
@@ -506,7 +522,7 @@ function openGiftModal(giftId) {
   document.getElementById('modal-gift-desc').textContent = selectedGift.desc;
 
   // Gerar o Payload BR Code Oficial Pix (Sem valor se for Cota Livre, ou com valor fixo se for pré-preenchido)
-  const phoneKey = '+5511976491656';
+  const phoneKey = '+5511977292574';
   const pixPayload = generatePixPayload(phoneKey, isFlexible ? null : selectedGift.price);
 
   // Atualiza a imagem do QR Code com o Payload correspondente
@@ -554,7 +570,7 @@ function initModalCloseHandlers() {
 
 function copyPixKey() {
   const input = document.getElementById('pix-key-input');
-  const pixKey = input ? input.value : '+5511976491656';
+  const pixKey = input ? input.value : '+5511977292574';
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(pixKey);
